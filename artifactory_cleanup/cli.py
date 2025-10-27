@@ -92,10 +92,10 @@ class ArtifactoryCleanupCLI(cli.Application):
             print("Verbose MODE")
 
     def _get_today(self):
+        """TODO: Implement this function"""
         today = date.today()
         if self._days_in_future:
-            today = today + timedelta(days=int(self._days_in_future))
-            print(f"Simulating cleanup actions that will occur on {today}")
+            return today + timedelta(days=int(self._days_in_future))
         return today
 
     def _format_table(self, result) -> PrettyTable:
