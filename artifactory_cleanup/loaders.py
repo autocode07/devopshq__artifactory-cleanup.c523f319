@@ -169,7 +169,6 @@ class YamlConfigLoader:
 
     def _build_rule(self, rule_data: Dict) -> Union[Rule, Type[Rule]]:
         kwargs = deepcopy(rule_data)
-        rule_cls = registry.get(kwargs.pop("rule"))
 
         # For Repo rule, CleanupPolicy initialize it later with the name of the policy
         if rule_cls == Repo and not kwargs:
