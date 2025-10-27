@@ -30,8 +30,9 @@ class ArtifactoryCleanup:
         self._init_policies(today)
 
     def _init_policies(self, today):
+        """TODO: Implement this function"""
         for policy in self.policies:
-            policy.init(self.session, today)
+            policy.init(today)
 
     def cleanup(self, block_ctx_mgr, test_ctx_mgr) -> Iterator[CleanupSummary]:
         for policy in self.policies:
