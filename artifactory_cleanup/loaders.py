@@ -152,15 +152,6 @@ class YamlConfigLoader:
             policy_name = policy_data["name"]
             rules = []
             for rule_data in policy_data["rules"]:
-                try:
-                    rule = self._build_rule(rule_data)
-                except Exception as exc:
-                    print(
-                        f"Failed to initialize rule '{rule_data['rule']}' in policy '{policy_name}'.",
-                        file=sys.stdout,
-                    )
-                    print(exc, file=sys.stdout)
-                    sys.exit(1)
 
                 rules.append(rule)
             policy = CleanupPolicy(policy_name, *rules)
